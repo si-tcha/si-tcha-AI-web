@@ -1,14 +1,13 @@
 import HeroMessages from "./HeroMessages";
-import ResponsiveCard from "./ResponsiveCard";
-import { useWeglot } from "../../hooks/useWeglot";
-import FarmerDashboard from "./FarmerDashboard";
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+import ProjectLandscape from './ProjectLandscape';
 import { ArrowRight, Download } from "lucide-react";
 import androidRelease from '../../data/androidRelease.json';
 import AndroidDownloadInfo from '../AndroidDownloadInfo';
 import BackgroundArea from "@/assets/area.webp";
 
 export default function HeroSection() {
-  const { lang } = useWeglot();
+  const { lang } = useSiteLanguage();
   return (
     <section className="hero-section relative min-h-screen flex items-center overflow-hidden">
       {/* Background */}
@@ -33,7 +32,7 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-6 grid grid-cols-1 lg:grid-cols-[1fr_390px] gap-10 xl:gap-16 items-center w-full">
+      <div className="hero-layout relative max-w-7xl mx-auto px-6 pt-20 pb-6 grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 xl:gap-16 items-center w-full">
 
         {/* Left: headline */}
         <div>
@@ -58,7 +57,7 @@ export default function HeroSection() {
           {/* Stats */}
           <div className="hero-stats hidden md:grid grid-cols-3 gap-8 mt-8 pt-6"
             style={{ borderTop: "1px solid rgba(var(--text-rgb),0.1)" }}>
-            {[{ val: "5", label: "GICs in the pilot" }, { val: "Highlands", label: "Cameroon pilot region" }, { val: "SMS", label: "Reaching basic phones" }].map((s) => (
+            {[{ val: "5", label: lang === 'fr' ? 'GIC dans le pilote' : "GICs in the pilot" }, { val: lang === "fr" ? "Cameroun" : "Highlands", label: lang === 'fr' ? 'Hautes Terres du Cameroun' : "Cameroon pilot region" }, { val: "SMS", label: lang === 'fr' ? 'Sur téléphone simple' : "Reaching basic phones" }].map((s) => (
               <div key={s.label}>
                 <div className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>{s.val}</div>
                 <div className="text-xs mt-0.5 font-medium" style={{ color: "var(--muted-foreground)" }}>{s.label}</div>
@@ -67,7 +66,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative z-10 w-full min-w-0"><ResponsiveCard group="dashboard" className="dashboard-accordion" header={<span translate="no" className="font-semibold">{lang === "fr" ? "Explorer le tableau de bord" : "Explore the dashboard"}</span>}><FarmerDashboard /></ResponsiveCard></div>
+        <div className="relative z-10 w-full min-w-0"><ProjectLandscape /></div>
       </div>
 
       {/* Bottom fade */}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useWeglot } from "../../hooks/useWeglot";
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
 const messages = [
   { fr: ["Vendre avant de produire.", "N’attendez plus la récolte : trouvez vos acheteurs et négociez vos prix avant les premiers semis pour limiter les pertes."], en: ["Sell before you produce.", "Find buyers and negotiate prices before your first seeds are sown, rather than waiting for harvest, to help limit losses."] },
@@ -9,7 +9,13 @@ const messages = [
 ];
 
 export default function HeroMessages() {
-  const { lang } = useWeglot();
+  const { lang } = useSiteLanguage();
+  const [languageChoice, setLanguageChoice] = useState(0);
+  useEffect(() => {
+    const restart = () => setLanguageChoice(value => value + 1);
+    window.addEventListener('si-tcha-language', restart);
+    return () => window.removeEventListener('si-tcha-language', restart);
+  }, []);
   const [frame, setFrame] = useState({ index: 0, title: messages[0][lang][0], body: messages[0][lang][1] });
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -52,7 +58,7 @@ export default function HeroMessages() {
     restart();
     preference.addEventListener("change", restart);
     return () => { clearTimeout(timer); preference.removeEventListener("change", restart); };
-  }, [lang]);
+  }, [lang, languageChoice]);
   return (
     <div translate="no" className="hero-messages" aria-live="off">
       <div className="hero-type-title-slot">

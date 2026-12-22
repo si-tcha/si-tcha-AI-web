@@ -1,8 +1,10 @@
 import ndviArticle from "./ndviArticle.html?raw";
+import { legalPages } from './legalPages';
 export interface SeoPage {
   path: string;
   alternate?: string;
   articleHtml?: string;
+  category?: 'legal';
   lang: "fr" | "en";
   title: string;
   description: string;
@@ -13,6 +15,7 @@ export interface SeoPage {
 }
 
 export const seoPages: SeoPage[] = [
+  ...legalPages,
   {
     path: "/blog/comprendre-ndvi-chlorophylle/", lang: "fr",
     title: "Comprendre le NDVI et la chlorophylle | Si-Tcha AI",

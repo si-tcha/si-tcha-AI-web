@@ -13,7 +13,7 @@ const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 await checkAndroidRelease();
 await build({ root });
 await build({ root, publicDir: false, build: { ssr: 'src/entry-server.tsx', outDir: '.seo-build', emptyOutDir: true, manifest: false, ssrEmitAssets: true } });
-const { render, seoPages } = await import(pathToFileURL(path.join(root, '.seo-build/entry-server.js')).href);
+const { render, seoPages, company } = await import(pathToFileURL(path.join(root, '.seo-build/entry-server.js')).href);
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 const manifest = JSON.parse(await readFile(path.join(dist, '.vite/manifest.json'), 'utf8'));
 const asset = name => Object.values(manifest).find(entry => entry.src === `src/assets/${name}`)?.file;
@@ -23,9 +23,9 @@ if (!logo || !hero) throw new Error('Missing logo or hero in asset manifest');
 await copyFile(path.join(dist, logo), path.join(dist, 'social-logo.png'));
 
 const organization = {
-  '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Si-Tcha AI', url: `${origin}/`,
+  '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Si-Tcha AI', legalName: company.name, taxID: company.niu, url: `${origin}/`,
   logo: `${origin}/${logo}`, email: 'contact@si-tcha.com', telephone: '+237670463484',
-  address: { '@type': 'PostalAddress', addressLocality: 'Yaoundé', addressCountry: 'CM' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Messassi / Station Neptune', addressLocality: 'Yaoundé', addressCountry: 'CM' },
   description: 'Agricultural coordination connecting buyers, farming groups and agronomists in Cameroon. Sell before you produce.',
 };
 const home = { path: '/', lang: 'en', title: 'Si-Tcha AI', description: 'Si-Tcha AI connects buyers, farming groups and agronomists in Cameroon. Sell before you produce with market coordination and agricultural advice by SMS.' };

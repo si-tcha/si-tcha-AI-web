@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Pour activer la traduction de l’accueil, copier `.env.example` vers `.env.local` et renseigner la clé publique Weglot.
+Le site est bilingue FR/EN en natif. Le choix de langue et les réglages de confidentialité sont accessibles depuis le pied de page.
 
 ```bash
 npm run build

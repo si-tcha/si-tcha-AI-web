@@ -4,6 +4,6 @@
   import "./styles/index.css";
 
   // The build includes static HTML for discovery and no-JavaScript access.
-  // Mount afresh because the demo dashboard's date changes between build and visit.
+  // Mount interactive content over the static discovery fallback.
   createRoot(document.getElementById("root")!).render(<App path={window.location.pathname} />);
   

@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist
 const origin = 'https://si-tcha.com';
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 14, 'Expected homepage, six bilingual page pairs and NDVI article');
+assert.equal(urls.length, 18, 'Expected homepage, eight bilingual page pairs and NDVI article');
 assert.equal(new Set(urls).size, urls.length);
 const pages = new Map();
 for (const url of urls) {
@@ -35,7 +35,8 @@ for (const [pathname, html] of pages) {
   for (const type of ['Organization', 'WebSite']) assert.equal(graph.find(item => item['@type'] === type)?.name, 'Si-Tcha AI', `${pathname}: wrong company name`);
   if (pathname === '/') {
     assert.equal(title, 'Si-Tcha AI', 'Homepage title must contain only the company name');
-    assert.equal((html.match(/class="react-interactive/g) || []).length, 4, 'Menu, dashboard, form and localized footer links must be isolated from DOM translation');
+    assert.equal((html.match(/class="react-interactive/g) || []).length, 3, 'Menu, form and footer retain their native interactive content');
+    assert(!html.includes('Explorer le tableau de bord') && !html.includes('Explore the dashboard'), 'The demo dashboard must no longer be rendered');
   }
   for (const match of html.matchAll(/(?:href|src)="(\/[^"#]*)(#[^"]*)?"/g)) {
     const target = decodeURIComponent(match[1]);

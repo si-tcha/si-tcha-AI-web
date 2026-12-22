@@ -1,4 +1,4 @@
-import { useWeglot } from "../../hooks/useWeglot";
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 import ResponsiveCard from "./ResponsiveCard";
 import type { ElementType } from "react";
 import { Droplets, ScanLine, ShoppingBasket, Leaf, Users, TrendingUp } from "lucide-react";
@@ -9,7 +9,7 @@ import AboutImage from "@/assets/AboutImage.webp";
 const iconMap: Record<string, ElementType> = { Droplets, ScanLine, ShoppingBasket, Leaf };
 
 export default function AboutSection() {
-  const { lang } = useWeglot();
+  const { lang } = useSiteLanguage();
   const t = (en: string, fr: string) => lang === "fr" ? fr : en;
   return (
     <section translate="no" id="about" className="forest-section py-24 px-6"

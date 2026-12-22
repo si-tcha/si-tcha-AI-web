@@ -1,12 +1,19 @@
 import { useRef, useState, type FormEvent } from "react";
 import { submitContact } from "../../lib/contact";
-import { useWeglot } from "../../hooks/useWeglot";
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 import { Mail, Phone, ArrowRight, Send, CheckCircle, Loader2, Smartphone } from "lucide-react";
 
 
 export default function ContactSection() {
-  const { lang } = useWeglot();
+  const { lang } = useSiteLanguage();
   const french: Record<string, string> = {
+    "Build the next growing season with us": "Construisons la prochaine saison",
+    "Let’s turn demand into opportunity.": "Du terrain aux opportunités.",
+    "Represent a farming group? Need a dependable crop supply? Bring agronomic expertise or investment capital? Tell us where you fit, and let’s discuss the next step.": "Producteur, acheteur, agronome ou investisseur : échangeons sur votre place dans le projet.",
+    "Farmer, buyer, agronomist or investor? Let’s talk.": "Producteur, acheteur, agronome ou investisseur ? Échangeons.",
+    "Talk to the Si-Tcha team": "Parler à l’équipe Si-Tcha AI",
+    "Built for basic phones": "Accessible sur téléphone simple",
+    "Internet access should not determine who gets useful farming advice. SMS delivery helps reach rural farmers on the phones they already use.": "Les conseils essentiels peuvent parvenir aux agriculteurs par SMS, sur les téléphones qu’ils utilisent déjà.",
     "Full Name": "Nom complet", "Email Address": "Adresse e-mail", "Organization": "Organisation", "Subject": "Objet", "Message": "Message",
     "Message Sent!": "Message envoyé !", "Send another message": "Envoyer un autre message", "Send Message": "Envoyer le message", "Sending...": "Envoi en cours…",
     "Thank you! Your message has been submitted. The Si-Tcha team will get back to you shortly.": "Merci ! Votre message a été transmis. L’équipe Si-Tcha AI vous répondra prochainement.",
@@ -40,24 +47,24 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6" style={{ background: "var(--contact-background)" }}>
+    <section translate="no" id="contact" className="py-24 px-6" style={{ background: "var(--contact-background)" }}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <span className="text-xs font-semibold tracking-widest uppercase text-primary">
-            {"Build the next growing season with us"}
+            {t("Build the next growing season with us")}
           </span>
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-2">
-            {"Let’s turn demand into opportunity."}
+            {t("Let’s turn demand into opportunity.")}
           </h2>
           <p className="text-muted-foreground mt-3 text-sm max-w-lg mx-auto leading-relaxed">
-            <span className="hidden md:inline">{"Represent a farming group? Need a dependable crop supply? Bring agronomic expertise or investment capital? Tell us where you fit, and let’s discuss the next step."}</span><span className="md:hidden">Farmer, buyer, agronomist or investor? Let’s talk.</span>
+            <span className="hidden md:inline">{t("Represent a farming group? Need a dependable crop supply? Bring agronomic expertise or investment capital? Tell us where you fit, and let’s discuss the next step.")}</span><span className="md:hidden">{t("Farmer, buyer, agronomist or investor? Let’s talk.")}</span>
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left: channels */}
           <div className="flex flex-col gap-5">
-            <h3 className="text-xl font-bold text-foreground">{"Talk to the Si-Tcha team"}</h3>
+            <h3 className="text-xl font-bold text-foreground">{t("Talk to the Si-Tcha team")}</h3>
 
             <a href="mailto:contact@si-tcha.com"
               className="flex items-center gap-4 p-5 bg-card border border-border rounded-2xl transition-all group hover:-translate-y-0.5"
@@ -113,10 +120,10 @@ export default function ContactSection() {
                   style={{ background: "rgba(var(--brand-orange-rgb),0.15)" }}>
                   <Smartphone className="w-3.5 h-3.5 text-primary" />
                 </div>
-                <span className="text-sm font-semibold text-foreground">Built for basic phones</span>
+                <span className="text-sm font-semibold text-foreground">{t("Built for basic phones")}</span>
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse ml-auto" style={{ background: "var(--primary)" }} />
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">{"Internet access should not determine who gets useful farming advice. SMS delivery helps reach rural farmers on the phones they already use."}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{t("Internet access should not determine who gets useful farming advice. SMS delivery helps reach rural farmers on the phones they already use.")}</p>
             </div>
           </div>
 
@@ -142,6 +149,7 @@ export default function ContactSection() {
               </div>
             ) : (
               <form action="https://formspree.io/f/mbdewvkb" method="POST" onSubmit={handleSubmit} aria-busy={formStatus === "submitting"} className="flex flex-col gap-5 h-full">
+                <p className="text-xs text-muted-foreground">{lang === 'fr' ? 'Vos données servent à répondre à votre demande. ' : 'Your data is used to respond to your enquiry. '}<a className="underline" href={lang === 'fr' ? '/fr/confidentialite/' : '/en/privacy/'}>{lang === 'fr' ? 'Confidentialité' : 'Privacy'}</a></p>
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="contact-website">Leave this field empty</label>
                   <input id="contact-website" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />

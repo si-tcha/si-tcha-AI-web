@@ -11,8 +11,9 @@ import InvestorsSection from "./components/sections/InvestorsSection";
 import Footer from "./components/sections/Footer";
 import SeoPage from "./components/SeoPage";
 import { seoPages } from "./data/seoPages";
+import VisitorPreferences from './components/VisitorPreferences';
 
-export default function App({ path = "/" }: { path?: string }) {
+function PageContent({ path = "/" }: { path?: string }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const page = seoPages.find(page => page.path === `${path.replace(/\/$/, "")}/`);
 
@@ -46,4 +47,8 @@ export default function App({ path = "/" }: { path?: string }) {
       <Footer />
     </div>
   );
+}
+
+export default function App({ path = '/' }: { path?: string }) {
+  return <><PageContent path={path} /><VisitorPreferences path={path} /></>;
 }

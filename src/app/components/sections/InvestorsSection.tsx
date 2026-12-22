@@ -1,10 +1,10 @@
 import ResponsiveCard from "./ResponsiveCard";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useWeglot } from "../../hooks/useWeglot";
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
 export default function InvestorsSection() {
-  const { lang } = useWeglot();
+  const { lang } = useSiteLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [revealed, setRevealed] = useState(false);
   useEffect(() => {
