@@ -20,3 +20,8 @@ assert.equal(publicLogo('https://example.com/logo.png'), undefined);
 const logo = '/api/gics/logos/' + 'a'.repeat(64);
 assert.equal(publicLogo(logo), 'https://si-tcha-backend-production.up.railway.app' + logo);
 assert.equal(parseGics([{id:'real',nom:'GIC',activitesPrincipales:'Culture de maïs',logoURL:logo}])[0].activities, 'Culture de maïs');
+
+assert.equal(publicLogo('http//:logo.png'), undefined);
+assert.equal(publicLogo('https://example.com/logo.jpg'), undefined);
+assert.equal(production({...featuredGics[0], activities:'Culture du maïs'}), 'other', 'Live database activities take precedence over editorial defaults.');
+assert.equal(parseGics([{id:'real',nom:'GIC',activitesPrincipales:'Culture du maïs',logoURL:logo}])[0].image, 'https://si-tcha-backend-production.up.railway.app' + logo);
