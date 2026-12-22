@@ -1,6 +1,5 @@
 import HeroMessages from "./HeroMessages";
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
-import ProjectLandscape from './ProjectLandscape';
 import { ArrowRight, Download } from "lucide-react";
 import androidRelease from '../../data/androidRelease.json';
 import AndroidDownloadInfo from '../AndroidDownloadInfo';
@@ -66,12 +65,10 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative z-10 w-full min-w-0"><ProjectLandscape /></div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-28 pointer-events-none"
-        style={{ background: "linear-gradient(to top, #0B2D1B 0%, transparent 100%)" }} />
+      {/* Mist blends the landscape into the pilot section. */}
+      <div className="hero-mist" aria-hidden="true" />
     </section>
   );
 }

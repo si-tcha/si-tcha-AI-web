@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
-import { Globe2, ShieldCheck, X } from 'lucide-react';
+import { ShieldCheck, X } from 'lucide-react';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { acknowledgeNotice, noticeAcknowledged, resetPreferences, savedLanguage, type Language } from '../lib/preferences';
 import { seoPages } from '../data/seoPages';
@@ -31,15 +31,13 @@ export default function VisitorPreferences({ path }: { path: string }) {
   return <div translate="no">
     <Dialog.Root open={languageOpen} onOpenChange={setLanguageOpen}>
       <Dialog.Portal><Dialog.Overlay className="preference-overlay" /><Dialog.Content className="preference-dialog language-dialog">
-        <img src={logo} width="56" height="56" className="rounded-full mb-6" alt="Si-Tcha AI" />
-        <p className="preference-eyebrow">Bienvenue · Welcome</p>
-        <Dialog.Title className="text-2xl sm:text-3xl font-bold leading-tight mt-2">Une terre commune.<br /><span className="text-primary">Deux langues pour échanger.</span></Dialog.Title>
-        <Dialog.Description className="text-muted-foreground text-sm mt-4 leading-relaxed">Choisissez votre langue / Choose your language.<br />Vous pourrez changer en bas de page / Change anytime in the footer.</Dialog.Description>
+        <div className="language-brand"><img src={logo} width="56" height="56" className="rounded-full" alt="" /><span>Si-Tcha AI</span></div>
+        <Dialog.Description className="language-tagline">Nos racines nourrissent le futur.<span>Cultiver · Innover · Transformer</span></Dialog.Description>
+        <Dialog.Title className="language-title">Choisissez votre langue<br /><span lang="en">Choose your language</span></Dialog.Title>
         <div className="language-options">
           <button onClick={() => choose('fr')} lang="fr"><span className="language-code">FR</span><span>Français <span aria-hidden="true">↗</span></span></button>
           <button onClick={() => choose('en')} lang="en"><span className="language-code">EN</span><span>English <span aria-hidden="true">↗</span></span></button>
         </div>
-        <p className="text-xs text-muted-foreground mt-5 flex gap-2 items-center"><Globe2 size={14} aria-hidden="true" />Un choix mémorisé pendant 6 mois / Saved for 6 months.</p>
         <Dialog.Close className="preference-close" aria-label="Fermer / Close"><X size={18} /></Dialog.Close>
       </Dialog.Content></Dialog.Portal>
     </Dialog.Root>
