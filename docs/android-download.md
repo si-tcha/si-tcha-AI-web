@@ -18,6 +18,8 @@ La configuration locale consultée utilise une API HTTPS et Expo SecureStore pou
 
 Ces vérifications sont statiques et limitées : elles ne constituent ni un audit complet du code et du backend, ni une analyse antivirus, ni un test fonctionnel sur téléphone. Une signature valide ne garantit pas l’absence de vulnérabilités.
 
+Une analyse ciblée supplémentaire avec Microsoft Defender, le 22 décembre 2026, s’est terminée sans menace détectée. Elle ne garantit pas l’absence de toutes les menaces Android.
+
 ## Points à revoir dans le projet mobile
 
 - L’identifiant contient toujours `.preview` : sa modification ultérieure créera une autre application Android.
