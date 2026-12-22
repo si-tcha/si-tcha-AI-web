@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { transformWithEsbuild } from 'vite';
+const source = await readFile('src/app/data/gicCatalogue.ts', 'utf8');
+const code = await transformWithEsbuild(source, 'gicCatalogue.ts', { loader: 'ts', format: 'esm' });
+const { parseGics, production, featuredGics, searchText } = await import(`data:text/javascript;base64,${Buffer.from(code.code).toString('base64')}`);
+assert.throws(() => parseGics({ data: [] }));
+assert.deepEqual(parseGics([]), []);
+assert.deepEqual(parseGics([null, {}, {id:'a',nom:' New GIC ',contact:'private'}, {id:'a',nom:'Duplicate'}]), [{id:'a',name:'New GIC'}]);
+assert.equal(production(featuredGics[0]), 'pineapple');
+assert.equal(production(featuredGics[1]), 'cassava');
+assert.equal(production({id:'new',name:'Nature Exo'}), 'other', 'Do not attribute produce based on a duplicate name.');
+assert.equal(searchText('MANIÓC'), 'manioc');
+assert.equal(parseGics(Array.from({length:25},(_,n)=>({id:String(n),nom:`GIC ${n}`}))).length,25);
+console.log('Catalogue checks passed: validation, deduplication, public fields only, empty response, growing lists, product mapping and search.');

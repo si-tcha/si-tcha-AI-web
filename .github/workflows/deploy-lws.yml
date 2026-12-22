@@ -41,6 +41,8 @@ jobs:
           packages: 'build-tools;36.0.0'
       - run: npm run build
       - run: npm run check:seo
+      - name: Vérifier le catalogue public des GIC
+        run: node scripts/test-gic-catalogue.mjs
       - name: Vérifier la sécurité du transfert FTPS
         run: python3 -m unittest discover -s scripts -p "test_deploy_lws.py"
       - uses: actions/upload-artifact@v4
