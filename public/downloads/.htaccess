@@ -1,7 +1,9 @@
-Options -Indexes -ExecCGI
-<FilesMatch "\.part$">
-  Require all denied
-</FilesMatch>
+# Directory listing is already disabled by the parent .htaccess.
+# Use rewrite rules supported by LWS instead of per-directory authorization.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule \.part$ - [F,L,NC]
+</IfModule>
 <IfModule mod_mime.c>
   AddType application/vnd.android.package-archive .apk
 </IfModule>
