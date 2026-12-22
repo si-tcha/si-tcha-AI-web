@@ -16,7 +16,8 @@ try {
   assert.equal(preferences.getLanguage(), 'fr');
   assert.equal(document.documentElement.lang, 'fr');
   assert.equal(changes, 1);
-  assert(lastWrite.includes('Max-Age=15552000') && lastWrite.includes('SameSite=Lax') && lastWrite.includes('; Secure'));
+  assert(!lastWrite.includes('Max-Age=') && !lastWrite.includes('Expires='), 'Language uses a session cookie, replacing the former persistent cookie.');
+  assert(lastWrite.includes('SameSite=Lax') && lastWrite.includes('; Secure'));
   window.location.pathname = '/en/privacy/';
   assert.equal(preferences.getLanguage(), 'en', 'A native page keeps its explicit URL language.');
   window.location.pathname = '/';
@@ -35,4 +36,4 @@ try {
   assert.doesNotThrow(preferences.resetPreferences);
   assert.equal(preferences.noticeAcknowledged(), false);
 } finally { delete globalThis.document; delete globalThis.window; delete globalThis.localStorage; }
-console.log('Preferences checks passed: explicit language, 180-day expiry, secure first-party cookie, native URLs and blocked storage.');
+console.log('Preferences checks passed: explicit language, 180-day privacy notice, secure session language cookie, native URLs and blocked storage.');

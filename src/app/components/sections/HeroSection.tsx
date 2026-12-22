@@ -31,13 +31,13 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="hero-layout relative max-w-7xl mx-auto px-6 pt-20 pb-6 grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 xl:gap-16 items-center w-full">
+      <div className="hero-layout relative max-w-7xl mx-auto px-6 pt-20 pb-6 flex justify-center items-center w-full">
 
-        {/* Left: headline */}
-        <div>
+        {/* Centered headline and actions */}
+        <div className="hero-content w-full max-w-4xl text-center">
           <HeroMessages />
 
-          <div className="flex flex-wrap gap-4">
+          <div className="hero-actions flex flex-wrap justify-center gap-4">
             <a href={androidRelease.enabled ? `/downloads/${androidRelease.filename}` : '#investors'} download={androidRelease.enabled ? androidRelease.filename : undefined} className="site-cta inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 hover:brightness-110"
               style={{ background: "var(--primary)", color: "var(--primary-foreground)", boxShadow: "0 8px 24px rgba(var(--brand-orange-rgb),0.35)" }}>
               <span translate="no">{androidRelease.enabled ? (lang === 'fr' ? 'Télécharger l’app Android' : 'Download Android app') : (lang === "fr" ? "Devenir partenaire" : "Become a partner")}</span>

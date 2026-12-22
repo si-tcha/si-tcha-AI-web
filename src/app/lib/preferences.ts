@@ -15,7 +15,7 @@ export function getLanguage(): Language {
 }
 export function saveLanguage(language: Language) {
   const secure = window.location.protocol === 'https:' ? '; Secure' : '';
-  try { document.cookie = `si_tcha_lang=${language}; Max-Age=${PREFERENCE_LIFETIME / 1000}; Path=/; SameSite=Lax${secure}`; } catch { /* Use the chosen language for this visit if cookies are blocked. */ }
+  try { document.cookie = `si_tcha_lang=${language}; Path=/; SameSite=Lax${secure}`; } catch { /* Use the chosen language for this visit if cookies are blocked. */ }
   document.documentElement.lang = language;
   window.dispatchEvent(new Event('si-tcha-language'));
 }

@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
 import { ShieldCheck, X } from 'lucide-react';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
-import { acknowledgeNotice, noticeAcknowledged, resetPreferences, savedLanguage, type Language } from '../lib/preferences';
+import { acknowledgeNotice, noticeAcknowledged, resetPreferences, type Language } from '../lib/preferences';
 import { seoPages } from '../data/seoPages';
 import logo from '@/assets/logo.png';
 
@@ -13,7 +13,13 @@ export default function VisitorPreferences({ path }: { path: string }) {
   const [notice, setNotice] = useState(false);
   const fr = lang === 'fr';
   useEffect(() => {
-    setLanguageOpen(!savedLanguage());
+    // Only skip the immediate redirect caused by choosing another page language.
+    let languageRedirect = false;
+    try {
+      languageRedirect = sessionStorage.getItem('si-tcha.language.redirect') === path;
+      sessionStorage.removeItem('si-tcha.language.redirect');
+    } catch { /* The language dialog remains available without storage. */ }
+    setLanguageOpen(!languageRedirect);
     setNotice(!noticeAcknowledged());
     const language = () => setLanguageOpen(true);
     const privacy = () => setPrivacyOpen(true);
@@ -25,7 +31,10 @@ export default function VisitorPreferences({ path }: { path: string }) {
     switchLanguage(language);
     setLanguageOpen(false);
     const page = seoPages.find(item => item.path === path);
-    if (page?.alternate && page.lang !== language) window.location.assign(page.alternate);
+    if (page?.alternate && page.lang !== language) {
+      try { sessionStorage.setItem('si-tcha.language.redirect', page.alternate); } catch { /* Storage may be blocked. */ }
+      window.location.assign(page.alternate);
+    }
   };
   const acknowledge = () => { acknowledgeNotice(); setNotice(false); setPrivacyOpen(false); };
   return <div translate="no">
@@ -48,7 +57,7 @@ export default function VisitorPreferences({ path }: { path: string }) {
     <Dialog.Root open={privacyOpen} onOpenChange={setPrivacyOpen}>
       <Dialog.Portal><Dialog.Overlay className="preference-overlay" /><Dialog.Content className="preference-dialog">
         <ShieldCheck className="text-primary mb-4" size={30} aria-hidden="true" /><Dialog.Title className="text-2xl font-bold">{fr ? 'Cookies et confidentialité' : 'Cookies and privacy'}</Dialog.Title>
-        <Dialog.Description className="text-muted-foreground text-sm leading-relaxed mt-3">{fr ? 'Nous conservons uniquement votre langue et la fermeture de cette information, pendant 6 mois. Aucun accord publicitaire n’est demandé : aucun traceur publicitaire ou statistique n’est intégré.' : 'We only remember your language and acknowledgement of this notice for 6 months. There is no advertising consent request: no advertising or analytics trackers are integrated.'}</Dialog.Description>
+        <Dialog.Description className="text-muted-foreground text-sm leading-relaxed mt-3">{fr ? 'Le choix de langue est proposé à chaque chargement. La langue est conservée dans un cookie de session ; la fermeture de cette information est mémorisée pendant 6 mois. Aucun accord publicitaire n’est demandé : aucun traceur publicitaire ou statistique n’est intégré.' : 'Language selection is offered on every load. A session cookie stores your language; acknowledgement of this notice is remembered for 6 months. There is no advertising consent request: no advertising or analytics trackers are integrated.'}</Dialog.Description>
         <dl className="privacy-categories"><div><dt>{fr ? 'Préférences nécessaires' : 'Necessary preferences'}</dt><dd>{fr ? 'Actives' : 'Active'}</dd></div><div><dt>{fr ? 'Mesure d’audience' : 'Analytics'}</dt><dd>{fr ? 'Non utilisée' : 'Not used'}</dd></div><div><dt>{fr ? 'Publicité' : 'Advertising'}</dt><dd>{fr ? 'Non utilisée' : 'Not used'}</dd></div></dl>
         <p className="text-sm leading-relaxed text-muted-foreground">{fr ? 'Le formulaire utilise Formspree uniquement lors de l’envoi. Les liens WhatsApp ouvrent un service externe lorsque vous cliquez.' : 'The contact form uses Formspree only when submitted. WhatsApp links open an external service when clicked.'}</p>
         <a className="text-primary underline text-sm inline-block my-5" href={fr ? '/fr/confidentialite/' : '/en/privacy/'}>{fr ? 'Lire la politique de confidentialité' : 'Read the privacy policy'}</a>

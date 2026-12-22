@@ -19,11 +19,9 @@
 .privacy-notice-actions button:last-child, .preference-button:not(.secondary) { background: var(--foreground); color: var(--background); }
 .privacy-categories { margin-block: 1.5rem; border-block: 1px solid var(--border); }.privacy-categories > div { display: flex; justify-content: space-between; gap: .75rem; padding-block: .9rem; font-size: .8rem; }.privacy-categories dd { font-size: .7rem; color: var(--muted-foreground); }
 @keyframes preference-in { from { opacity: 0; } to { opacity: 1; } }
-@media(min-width:768px) and (max-width:1023px) { .hero-section > .hero-layout { grid-template-columns: minmax(0,1fr) 330px; } }
 @media(max-width:767px) {
   .hero-nav > div:first-child { padding-inline: 1rem; }.hero-nav [data-brand] { font-size: 14px; }.hero-nav a > img { width: 28px; height: 28px; }.hero-nav a.flex { gap: .4rem; }
   .header-download { min-height: 38px; padding: .5rem .65rem; font-size: .7rem; gap: .35rem; }.header-download svg { width: 14px; }
-  .hero-section > .hero-layout { grid-template-columns: 1fr; }
   .privacy-notice { align-items: flex-start; flex-wrap: wrap; gap: .5rem .75rem; padding: .85rem; }.privacy-notice > div:not(.privacy-notice-actions) { flex: 1; }.privacy-notice-actions { margin-left: auto; }.legal-links { gap: .4rem 1rem; font-size: .7rem; }
 }
 @media(prefers-reduced-motion:reduce) { .preference-overlay { animation: none; }.header-download, .language-options button { transition: none; } }
@@ -36,3 +34,8 @@
 .hero-mist { position: absolute; inset: auto 0 -1px; height: clamp(100px, 18vh, 180px); pointer-events: none; background: radial-gradient(ellipse at 18% 100%, var(--background) 0%, transparent 65%), radial-gradient(ellipse at 78% 115%, var(--background) 5%, transparent 70%), linear-gradient(to top, var(--background) 0%, transparent 100%); }
 .hero-section > .hero-layout { padding-bottom: 150px; }
 @media(max-width:767px) { .hero-section > .hero-layout { padding-bottom: 70px; }.hero-mist { height: 90px; } }
+
+.hero-content .hero-type-body-slot { margin-inline: auto; }
+.hero-content > details { margin-inline: auto; }
+.hero-content .hero-stats { max-width: 720px; margin-inline: auto; }
+@media(min-width:768px) and (max-width:1023px) { .hero-section .hero-actions { display: flex; }.hero-section .site-cta { width: 220px; } }
