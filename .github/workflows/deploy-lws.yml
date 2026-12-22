@@ -22,11 +22,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Installer les outils de vérification Android
+        run: sdkmanager "build-tools;36.0.0"
       - run: npm run build
         env:
           VITE_WEGLOT_API_KEY: ${{ secrets.VITE_WEGLOT_API_KEY }}

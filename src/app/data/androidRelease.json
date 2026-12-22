@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "version": "1.0.0",
+  "versionCode": 1,
+  "packageName": "com.sitcha.ai.preview",
+  "filename": "si-tcha-ai-1.0.0-1.apk",
+  "bytes": 112318682,
+  "sha256": "566adccbf47e0ff832ec6621cd2a86d8c6beb87bca3ef924fc3eef30bd8c7fa8",
+  "signerSha256": "67ce8b37139829bd5d8b686f9782153be2838f1cafceb4905be7626645f4e8c0",
+  "minSdk": 24
+}

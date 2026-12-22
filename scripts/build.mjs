@@ -2,6 +2,7 @@ import { build } from 'vite';
 import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import checkAndroidRelease from './check-android-release.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -9,6 +10,7 @@ const origin = 'https://si-tcha.com';
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 
+await checkAndroidRelease();
 await build({ root });
 await build({ root, publicDir: false, build: { ssr: 'src/entry-server.tsx', outDir: '.seo-build', emptyOutDir: true, manifest: false, ssrEmitAssets: true } });
 const { render, seoPages } = await import(pathToFileURL(path.join(root, '.seo-build/entry-server.js')).href);

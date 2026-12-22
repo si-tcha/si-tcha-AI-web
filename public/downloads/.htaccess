@@ -1,0 +1,15 @@
+Options -Indexes -ExecCGI
+<FilesMatch "\.part$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_mime.c>
+  AddType application/vnd.android.package-archive .apk
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.apk$">
+    Header set Content-Disposition "attachment"
+    Header always set X-Content-Type-Options "nosniff"
+    Header set Cache-Control "no-cache, no-transform"
+    Header set X-Robots-Tag "noindex, noarchive"
+  </FilesMatch>
+</IfModule>

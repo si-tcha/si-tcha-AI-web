@@ -53,6 +53,17 @@ class VerifiedFTP_TLS(ftplib.FTP_TLS):
         return connection, size
 
 
+def upload_file(ftp, file, relative):
+    # An interrupted APK upload must never replace the public download.
+    temporary = relative + '.part' if file.suffix.lower() == '.apk' else relative
+    with file.open('rb') as stream:
+        ftp.storbinary('STOR ' + temporary, stream)
+    if temporary != relative:
+        if ftp.size(temporary) != file.stat().st_size:
+            raise ValueError('APK transfer size mismatch; publication aborted.')
+        ftp.rename(temporary, relative)
+
+
 def main():
     names = ('LWS_FTP_HOST', 'LWS_FTP_USER', 'LWS_FTP_PASSWORD', 'LWS_FTP_DIR')
     values = {name: os.environ.get(name, '') for name in names}
@@ -99,8 +110,7 @@ def main():
                     ftp.mkd(current)
                 created.add(current)
             ftp.cwd(destination)
-            with file.open('rb') as stream:
-                ftp.storbinary('STOR ' + relative, stream)
+            upload_file(ftp, file, relative)
         print(f'Uploaded {len(files)} files to the Si-Tcha AI directory. No remote files deleted.')
 
 

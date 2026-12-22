@@ -2,7 +2,9 @@ import HeroMessages from "./HeroMessages";
 import ResponsiveCard from "./ResponsiveCard";
 import { useWeglot } from "../../hooks/useWeglot";
 import FarmerDashboard from "./FarmerDashboard";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
+import androidRelease from '../../data/androidRelease.json';
+import AndroidDownloadInfo from '../AndroidDownloadInfo';
 import BackgroundArea from "@/assets/area.webp";
 
 export default function HeroSection() {
@@ -38,10 +40,10 @@ export default function HeroSection() {
           <HeroMessages />
 
           <div className="flex flex-wrap gap-4">
-            <a href="#investors" className="site-cta inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 hover:brightness-110"
+            <a href={androidRelease.enabled ? `/downloads/${androidRelease.filename}` : '#investors'} download={androidRelease.enabled ? androidRelease.filename : undefined} className="site-cta inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 hover:brightness-110"
               style={{ background: "var(--primary)", color: "var(--primary-foreground)", boxShadow: "0 8px 24px rgba(var(--brand-orange-rgb),0.35)" }}>
-              <span translate="no">{lang === "fr" ? "Devenir partenaire" : "Become a partner"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span translate="no">{androidRelease.enabled ? (lang === 'fr' ? 'Télécharger l’app Android' : 'Download Android app') : (lang === "fr" ? "Devenir partenaire" : "Become a partner")}</span>
+              {androidRelease.enabled ? <Download className="w-4 h-4 shrink-0" /> : <ArrowRight className="w-4 h-4 shrink-0" />}
             </a>
             <a
               href="#contact"
@@ -50,6 +52,8 @@ export default function HeroSection() {
               <span translate="no">{lang === "fr" ? "Nous rejoindre" : "Join us"}</span>
             </a>
           </div>
+
+          <AndroidDownloadInfo lang={lang} />
 
           {/* Stats */}
           <div className="hero-stats hidden md:grid grid-cols-3 gap-8 mt-8 pt-6"

@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 from pathlib import Path
 import ssl
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -66,6 +67,29 @@ class VerifiedFTPTests(unittest.TestCase):
         with patch('ftplib.FTP_TLS.ntransfercmd', return_value=(connection, None)):
             with self.assertRaises(ssl.SSLError):
                 client.ntransfercmd('STOR test.txt')
+
+
+class APKUploadTests(unittest.TestCase):
+    def test_apk_becomes_public_only_after_complete_upload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            apk = Path(directory) / 'app.apk'
+            apk.write_bytes(b'verified-release-fixture')
+            ftp = Mock()
+            ftp.size.return_value = apk.stat().st_size
+            deploy.upload_file(ftp, apk, 'downloads/app.apk')
+            self.assertEqual(ftp.storbinary.call_args.args[0], 'STOR downloads/app.apk.part')
+            ftp.rename.assert_called_once_with('downloads/app.apk.part', 'downloads/app.apk')
+            self.assertEqual([call[0] for call in ftp.method_calls], ['storbinary', 'size', 'rename'])
+
+    def test_incomplete_apk_never_replaces_public_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            apk = Path(directory) / 'app.apk'
+            apk.write_bytes(b'verified-release-fixture')
+            ftp = Mock()
+            ftp.size.return_value = 1
+            with self.assertRaises(ValueError):
+                deploy.upload_file(ftp, apk, 'downloads/app.apk')
+            ftp.rename.assert_not_called()
 
 
 if __name__ == '__main__':
