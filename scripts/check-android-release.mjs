@@ -32,13 +32,13 @@ export default async function checkAndroidRelease() {
   let tools = process.env.ANDROID_BUILD_TOOLS_DIR;
   if (!tools) {
     assert(sdk, 'Install official Android SDK Build Tools and set ANDROID_HOME.');
-    const versions = (await readdir(path.join(sdk, 'build-tools'))).filter(version => /^\d+\.\d+\.\d+$/.test(version)).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-    assert(versions.length, 'Android Build Tools missing.');
-    tools = path.join(sdk, 'build-tools', versions[0]);
+    // Match the verified local toolchain instead of selecting a runner's newest SDK.
+    tools = path.join(sdk, 'build-tools', '36.0.0');
   }
   // Use the official verifier. Never install, execute, modify or re-sign the APK.
   const java = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java') : 'java';
   const output = execFileSync(java, ['-jar', path.join(tools, 'lib/apksigner.jar'), 'verify', '--verbose', '--print-certs', apk], { encoding: 'utf8', timeout: 60000 });
+  console.log(output.trim()); // Public certificate metadata only; no signing keys are loaded.
   assert(!/Android Debug/i.test(output), 'Debug signing certificate: public distribution blocked.');
   const certificates = [...output.matchAll(/^Signer #\d+ certificate SHA-256 digest:\s*([a-f0-9:]+)\s*$/gim)];
   assert.equal(certificates.length, 1, 'Expected exactly one approved signer.');
