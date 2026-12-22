@@ -1,4 +1,4 @@
-export type Gic = { id: string; name: string };
+export type Gic = { id: string; name: string; activities?: string; image?: string };
 export const GIC_API = 'https://si-tcha-backend-production.up.railway.app/api/gics';
 export const featuredGics: Gic[] = [
   { id: 'cd693ed7-078d-48bb-a936-cbd2274ad0dd', name: 'Ananas Production' },
@@ -10,10 +10,26 @@ export function parseGics(value: unknown): Gic[] {
   return value.flatMap(row => {
     if (!row || typeof row.id !== 'string' || typeof row.nom !== 'string' || !row.id.trim() || !row.nom.trim() || row.id.length > 100 || row.nom.length > 200 || seen.has(row.id)) return [];
     seen.add(row.id);
-    return [{ id: row.id, name: row.nom.trim() }];
+    const activities = typeof row.activitesPrincipales === 'string' ? row.activitesPrincipales.trim().slice(0, 2000) : '';
+    const image = publicLogo(row.logoURL);
+    return [{ id: row.id, name: row.nom.trim(), ...(activities ? { activities } : {}), ...(image ? { image } : {}) }];
   });
 }
+export function publicLogo(value: unknown): string | undefined {
+  if (typeof value !== 'string') return;
+  try {
+    const url = new URL(value, GIC_API);
+    if (url.origin === new URL(GIC_API).origin && /^\/api\/gics\/logos\/[a-f0-9]{64}$/.test(url.pathname) && !url.search && !url.hash) return url.href;
+  } catch { /* Ignore invalid or untrusted media URLs. */ }
+}
+export const PAGE_SIZE = 6;
 export function production(gic: Gic): 'pineapple' | 'cassava' | 'other' {
+  if (gic.activities) {
+    const activity = searchText(gic.activities);
+    if (/ananas|pineapple/.test(activity)) return 'pineapple';
+    if (/manioc|cassava/.test(activity)) return 'cassava';
+    return 'other';
+  }
   if (gic.id === featuredGics[0].id) return 'pineapple';
   if (gic.id === featuredGics[1].id) return 'cassava';
   return 'other';
