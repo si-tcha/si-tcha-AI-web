@@ -26,16 +26,16 @@ const organization = {
   '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Si-Tcha AI', legalName: company.name, taxID: company.niu, url: `${origin}/`,
   logo: `${origin}/${logo}`, email: 'contact@si-tcha.com', telephone: '+237670463484',
   address: { '@type': 'PostalAddress', streetAddress: 'Messassi / Station Neptune', addressLocality: 'Yaoundé', addressCountry: 'CM' },
-  description: 'Agricultural coordination connecting buyers, farming groups and agronomists in Cameroon. Sell before you produce.',
+  description: 'Si-Tcha AI connects growers, buyers and agronomists in Cameroon: sell before you produce, monitor crops, preserve resources and coordinate fresh produce deliveries.',
 };
-const home = { path: '/', lang: 'en', title: 'Si-Tcha AI', description: 'Si-Tcha AI connects buyers, farming groups and agronomists in Cameroon. Sell before you produce with market coordination and agricultural advice by SMS.' };
+const home = { path: '/', lang: 'en', title: 'Si-Tcha AI', description: 'Si-Tcha AI connects growers and buyers in Cameroon. Sell before you produce, monitor crops, use resources wisely and coordinate fresh produce deliveries.' };
 for (const page of [home, ...seoPages]) {
   const canonical = origin + page.path;
   const graph = [organization, { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'Si-Tcha AI', publisher: { '@id': organization['@id'] }, inLanguage: ['en', 'fr'] }, {
     '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: page.title, description: page.description, inLanguage: page.lang,
     isPartOf: { '@id': `${origin}/#website` }, about: { '@id': organization['@id'] },
   }];
-  if (page.articleHtml) graph.push({ '@type': 'Article', '@id': canonical + '#article', headline: page.heading, description: page.description, inLanguage: page.lang, author: { '@id': organization['@id'] }, publisher: { '@id': organization['@id'] }, mainEntityOfPage: { '@id': canonical + '#page' } });
+  if (page.articleHtml) graph.push({ '@type': 'Article', '@id': canonical + '#article', headline: page.heading, description: page.description, inLanguage: page.lang, author: { '@id': organization['@id'] }, publisher: { '@id': organization['@id'] }, image: `${origin}/images/articles/ndvi-reflectance-eosda.png`, mainEntityOfPage: { '@id': canonical + '#page' } });
   if (page.path !== '/') graph.push({ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: page.lang === 'fr' ? 'Accueil' : 'Home', item: origin + '/' },
     { '@type': 'ListItem', position: 2, name: page.heading, item: canonical },
@@ -52,12 +52,14 @@ for (const page of [home, ...seoPages]) {
 <meta property="og:description" content="${escape(page.description)}" />
 <meta property="og:url" content="${canonical}" />
 <meta property="og:locale" content="${page.lang === 'fr' ? 'fr_CM' : 'en_CM'}" />
+${page.alternate ? `<meta property="og:locale:alternate" content="${page.lang === 'fr' ? 'en_CM' : 'fr_CM'}" />` : ''}
 <meta property="og:image" content="${origin}/social-logo.png" />
-<meta property="og:image:alt" content="Si-Tcha AI logo" />
+<meta property="og:image:alt" content="${page.lang === 'fr' ? 'Logo Si-Tcha AI' : 'Si-Tcha AI logo'}" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="${escape(page.title)}" translate="no" data-brand />
 <meta name="twitter:description" content="${escape(page.description)}" />
 <meta name="twitter:image" content="${origin}/social-logo.png" />
+<meta name="twitter:image:alt" content="${page.lang === 'fr' ? 'Logo Si-Tcha AI' : 'Si-Tcha AI logo'}" />
 ${page.path === '/' ? `<link rel="preload" as="image" href="/${hero}" fetchpriority="high" />` : ''}
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
   const html = template.replace('<html lang="en">', `<html lang="${page.lang}">`)

@@ -28,6 +28,11 @@ for (const [pathname, html] of pages) {
   assert(title && !titles.has(title), `${pathname}: title missing or duplicated`);
   assert(description && !descriptions.has(description), `${pathname}: description missing or duplicated`);
   titles.add(title); descriptions.add(description);
+  for (const [tag, expected] of [['og:title', title], ['twitter:title', title], ['og:description', description], ['twitter:description', description], ['og:url', origin + pathname], ['og:site_name', 'Si-Tcha AI']]) {
+    const actual = html.match(new RegExp(`<meta (?:name|property)="${tag}" content="([^"\\n]*)"`))?.[1];
+    assert.equal(actual, expected, `${pathname}: ${tag} must match page metadata`);
+  }
+  for (const tag of ['og:image', 'og:image:alt', 'og:locale', 'og:type', 'twitter:card', 'twitter:image', 'twitter:image:alt']) assert(html.includes(`"${tag}" content="`), `${pathname}: missing ${tag}`);
   const structured = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
   assert(structured, `${pathname}: missing structured data`);
   assert(JSON.parse(structured)['@graph'].some(item => item['@type'] === 'Organization'));
