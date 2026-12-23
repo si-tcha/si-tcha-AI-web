@@ -40,10 +40,10 @@ export default function HeroSection() {
           <div className="hero-actions flex flex-wrap justify-center gap-4">
             {androidRelease.enabled ? <AndroidDownloadButton lang={lang} variant="hero" /> : <a href="#investors" className="site-cta app-download-hero">{lang === 'fr' ? 'Devenir partenaire' : 'Become a partner'}<ArrowRight size={16} /></a>}
             <a
-              href="#contact"
+              href={lang === "fr" ? "/fr/agriculteurs-gic/" : "/en/farmers-groups/"}
               className="site-cta inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               style={{ border: "1px solid var(--hero-muted)", color: "var(--hero-foreground)" }}>
-              <span translate="no">{lang === "fr" ? "Nous rejoindre" : "Join us"}</span>
+              <span translate="no">{lang === "fr" ? "Voir les producteurs" : "Meet the growers"}</span>
             </a>
           </div>
 

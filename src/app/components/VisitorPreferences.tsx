@@ -37,7 +37,7 @@ export default function VisitorPreferences({ path }: { path: string }) {
     <Dialog.Root open={languageOpen} onOpenChange={setLanguageOpen}>
       <Dialog.Portal><Dialog.Overlay className="preference-overlay" /><Dialog.Content className="preference-dialog language-dialog">
         <div className="language-brand"><img src={logo} width="56" height="56" className="rounded-full" alt="" /><span>Si-Tcha AI</span></div>
-        <Dialog.Description className="language-tagline">Nos racines nourrissent le futur.<span>Cultiver · Innover · Transformer</span></Dialog.Description>
+        <Dialog.Description className="language-tagline">{fr ? 'Nos racines nourrissent le futur.' : 'Our roots nourish the future.'}<span>{fr ? 'Cultiver · Innover · Transformer' : 'Cultivate · Innovate · Transform'}</span></Dialog.Description>
         <Dialog.Title className="language-title">Choisissez votre langue<br /><span lang="en">Choose your language</span></Dialog.Title>
         <div className="language-options">
           <button onClick={() => choose('fr')} lang="fr"><span className="language-code">FR</span><span>Français <span aria-hidden="true">↗</span></span></button>

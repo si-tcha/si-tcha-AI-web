@@ -24,7 +24,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 mb-5">
               <ImageWithFallback
                 src={logoImage}
-                alt="Si-Tcha AI logo"
+                alt={t("Si-Tcha AI logo", "Logo Si-Tcha AI")}
                 translate="no"
                 className="w-9 h-9 rounded-full object-cover"
                 loading="lazy"
@@ -32,7 +32,7 @@ export default function Footer() {
               <span data-brand translate="no" className="font-bold text-lg" style={{ color: "#FFFFFF" }}>Si-Tcha AI</span>
             </div>
             <p className="text-sm leading-relaxed max-w-xs" style={{ color: "rgba(255,255,255,0.72)" }}>
-              {t("Sell before you produce. Connecting buyer demand, farmer organization, and agronomic intelligence in Cameroon.","Des cultures mieux suivies, des ressources préservées et des débouchés préparés au Cameroun.")}
+              {t("Sell before you produce. Better crop monitoring, wiser resource use and fresh produce connected to buyers in Cameroon.","Vendre avant de produire. Des cultures mieux suivies, des ressources préservées et des produits frais reliés aux acheteurs au Cameroun.")}
             </p>
             <div className="flex items-center gap-2 mt-5">
               <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#F3A261" }} />

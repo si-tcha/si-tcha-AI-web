@@ -48,7 +48,7 @@ export default function PartnersSection() {
           {makePartners(t).map(({ name, logo, role, description }) => (
             <ResponsiveCard key={name} group="partners" className="partner-accordion" header={<>
               <div className="partner-logo w-48 h-24 rounded-xl bg-white border border-border/50 p-3 mb-6 flex items-center justify-center">
-                <ImageWithFallback src={logo} alt={`${name} logo`} className="max-w-full max-h-full object-contain" loading="lazy" />
+                <ImageWithFallback src={logo} alt={lang === "fr" ? `Logo ${name}` : `${name} logo`} className="max-w-full max-h-full object-contain" loading="lazy" />
               </div>
               <p className="partner-role text-xs font-semibold uppercase tracking-widest text-primary mb-2">{role}</p>
               <h3 className="font-bold text-xl">{name}</h3>

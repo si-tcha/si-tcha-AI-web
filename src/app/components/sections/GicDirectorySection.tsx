@@ -1,6 +1,6 @@
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 import ResponsiveCard from "./ResponsiveCard";
-import { ArrowRight, Sprout, Users, MapPin } from "lucide-react";
+import { Sprout, Users, MapPin } from "lucide-react";
 
 export default function GicDirectorySection() {
   const { lang } = useSiteLanguage();
@@ -26,7 +26,6 @@ export default function GicDirectorySection() {
             </ResponsiveCard>
           ))}
         </div>
-        <a href="#contact" className="inline-flex items-center gap-2 text-primary font-semibold text-sm mt-8">{t("Discuss pilot participation", "Échanger sur le pilote")} <ArrowRight className="w-4 h-4" /></a>
       </div>
     </section>
   );

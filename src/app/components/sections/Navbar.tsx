@@ -60,7 +60,7 @@ export default function Navbar({ theme, setTheme }: NavbarProps) {
         <a href="#home" className="flex items-center gap-2.5">
           <ImageWithFallback
             src={logoImage}
-            alt="Si-Tcha AI logo — windswept tree at sunset"
+            alt={lang === "fr" ? "Logo Si-Tcha AI — arbre au coucher du soleil" : "Si-Tcha AI logo — tree at sunset"}
             className="w-9 h-9 rounded-full object-cover"
           />
           <span data-brand translate="no" className={`font-bold text-lg tracking-tight transition-colors ${

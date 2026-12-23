@@ -1,12 +1,12 @@
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 import ResponsiveCard from "./ResponsiveCard";
 import type { ElementType } from "react";
-import { Droplets, ScanLine, ShoppingBasket, Leaf, Users, TrendingUp } from "lucide-react";
+import { Droplets, ScanLine, ShoppingBasket, Leaf, Users, TrendingUp, Truck } from "lucide-react";
 import { ImageWithFallback } from "../figma/ImageWithFallback";
 import logoImage from "@/assets/logo.png";
 import AboutImage from "@/assets/AboutImage.webp";
 
-const iconMap: Record<string, ElementType> = { Droplets, ScanLine, ShoppingBasket, Leaf };
+const iconMap: Record<string, ElementType> = { Droplets, ScanLine, ShoppingBasket, Leaf, Truck };
 
 export default function AboutSection() {
   const { lang } = useSiteLanguage();
@@ -21,18 +21,18 @@ export default function AboutSection() {
             {t("Our approach", "Notre approche")}
           </span>
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-2 mb-6">
-            {t("Grow better. Protect what matters.", "Produire mieux. Préserver l’essentiel.")}
+            {t("Sell before you produce. Grow with purpose.", "Vendre avant de produire. Cultiver avec un cap.")}
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-10 text-base">
-            {t("Our ambition: help farmers protect their crops while using water and inputs more wisely. Field observations, satellite monitoring and advice by SMS support targeted decisions, alongside better access to buyers.", "Notre ambition : aider les agriculteurs à protéger leurs cultures tout en raisonnant l’usage de l’eau et des intrants. Observations au champ, suivi satellite et conseils par SMS éclairent les interventions, en complément de l’accès aux acheteurs.")}
+            {t("Start with buyer demand, grow with agronomic guidance and connect fresh produce from the field to the buyer. Our model brings market planning, resource care and delivery tracking together.", "Partir de la demande, cultiver avec un conseil adapté et rapprocher les produits frais du champ des acheteurs. Notre modèle associe débouchés préparés, ressources préservées et suivi de livraison.")}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {[
-  { icon: "ScanLine", label: t("Observe before acting", "Observer avant d’agir"), desc: t("Use field observations and satellite insights to locate changes, then verify their cause before intervening.", "Croiser observations au champ et données satellites pour repérer les changements, puis vérifier leur cause avant d’intervenir.") },
-  { icon: "Droplets", label: t("Use water wisely", "Raisonner l’usage de l’eau"), desc: t("Combine forecasts, soil moisture checks and crop needs to guide irrigation and avoid unnecessary watering.", "Croiser prévisions météo, humidité du sol et besoins des cultures pour guider l’irrigation et éviter les apports inutiles.") },
-  { icon: "Leaf", label: t("Target inputs", "Cibler les intrants"), desc: t("Base fertiliser and treatment decisions on confirmed needs and agronomic advice, rather than blanket applications.", "Fonder les apports d’engrais et les traitements sur des besoins confirmés et un conseil agronomique, plutôt que sur des applications systématiques.") },
-  { icon: "ShoppingBasket", label: t("Limit waste", "Limiter le gaspillage"), desc: t("Align production with buyer demand and identify field problems earlier to help reduce unsold harvests and crop losses.", "Aligner la production sur les besoins des acheteurs et repérer les problèmes au champ pour contribuer à réduire les invendus et les pertes.") },
+  { icon: "ShoppingBasket", label: t("Sell before you produce", "Vendre avant de produire"), desc: t("Find buyers and agree on crop needs, prices and timing before sowing, to help reduce unsold harvests.", "Trouver des acheteurs et convenir des cultures, des prix et du calendrier avant les semis pour limiter les invendus.") },
+  { icon: "ScanLine", label: t("Monitor crops and weather", "Suivre les cultures et la météo"), desc: t("Combine field observations, satellite insights and SMS advice to spot crop stress and adapt field work.", "Croiser observations au champ, données satellites et conseils par SMS pour repérer les difficultés et adapter les interventions.") },
+  { icon: "Droplets", label: t("Use water and fertiliser wisely", "Raisonner l’eau et les engrais"), desc: t("Match irrigation and fertiliser use to soil moisture, forecasts and confirmed crop needs, with agronomic guidance.", "Adapter l’irrigation et les engrais à l’humidité du sol, à la météo et aux besoins confirmés des cultures, avec un conseil agronomique.") },
+  { icon: "Truck", label: t("Fresh from the field, delivery tracked", "Du frais au champ, une livraison suivie"), desc: t("Connect buyers with growers, arrange collection and follow delivery progress from dispatch to receipt.", "Relier acheteurs et producteurs, organiser la collecte et suivre la livraison, de l’expédition à la réception.") },
 ].map((pillar) => {
               const Icon = iconMap[pillar.icon];
               return (
@@ -50,7 +50,7 @@ export default function AboutSection() {
             style={{ background: "linear-gradient(135deg, rgba(var(--brand-green-rgb),0.05), rgba(var(--brand-orange-rgb),0.08))" }}>
             <img
               src={AboutImage}
-              alt="Farmer planting crops — cooperative agriculture"
+              alt={t("Agricultural expertise supporting crops", "Une expertise agricole au service des cultures")}
               className="w-full h-full object-cover opacity-30" loading="lazy"
             />
             {/* Dot-grid overlay */}

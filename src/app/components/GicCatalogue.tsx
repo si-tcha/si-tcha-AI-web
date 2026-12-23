@@ -1,7 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Leaf, Sprout, Users, Search, ZoomIn, X } from 'lucide-react';
-import { featuredGics, GIC_API, parseGics, production, searchText, declaredProducts, PAGE_SIZE, type Gic } from '../data/gicCatalogue';
+import { featuredGics, GIC_API, parseGics, production, searchText, activityText, declaredProducts, PAGE_SIZE, type Gic } from '../data/gicCatalogue';
 
 export default function GicCatalogue({ lang }: { lang: 'fr' | 'en' }) {
   const [selectedGroup, setSelectedGroup] = useState<Gic | null>(null);
@@ -22,14 +22,14 @@ export default function GicCatalogue({ lang }: { lang: 'fr' | 'en' }) {
     const timeout = setTimeout(() => controller.abort(), 10000);
     fetch(GIC_API, { signal: controller.signal, credentials: 'omit', headers: { Accept: 'application/json' } })
       .then(response => { if (!response.ok) throw new Error('Unavailable'); return response.json(); })
-      .then(value => { const rows = parseGics(value); if (active) { setGroups(rows); setPage(1); setStatus('live'); } })
+      .then(value => { const rows = parseGics(value); if (active) { setGroups(rows); setSelectedGroup(current => current ? rows.find(row => row.id === current.id) ?? null : null); setPage(1); setStatus('live'); } })
       .catch(() => { if (active) setStatus('error'); })
       .finally(() => clearTimeout(timeout));
     return () => { active = false; clearTimeout(timeout); controller.abort(); };
   }, [retry]);
   const matching = groups.filter(group => {
     const kind = production(group);
-    return (filter === 'all' || filter === kind) && searchText(group.name + ' ' + (group.activities ?? '') + ' ' + labels[kind]).includes(searchText(query.trim()));
+    return (filter === 'all' || filter === kind) && searchText(group.name + ' ' + (group.activities ?? '') + ' ' + activityText(group, lang) + ' ' + declaredProducts(group, lang).join(' ') + ' ' + labels[kind]).includes(searchText(query.trim()));
   }).sort((a, b) => a.name.localeCompare(b.name, lang));
   const pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
   const current = Math.min(page, pages);
@@ -44,7 +44,7 @@ export default function GicCatalogue({ lang }: { lang: 'fr' | 'en' }) {
       {matching.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map(group => {
         const kind = production(group);
         const Icon = kind === 'pineapple' ? Sprout : kind === 'cassava' ? Leaf : Users;
-        const description = group.activities || (kind === 'pineapple' ? (fr ? 'Culture et vente d’ananas. Rencontrez les producteurs et échangez sur votre approvisionnement.' : 'Pineapple growing and sales. Meet the producers and discuss your sourcing needs.') : kind === 'cassava' ? (fr ? 'Culture et transformation du manioc. Découvrez un groupement qui valorise sa production.' : 'Cassava growing and processing. Discover a group adding value to its crops.') : (fr ? 'Découvrez ce groupement de producteurs. Contactez Si-Tcha AI pour connaître ses activités.' : 'Meet this farming group. Contact Si-Tcha AI to learn about its activities.'));
+        const description = activityText(group, lang);
         return <article className={`catalogue-card catalogue-${kind}`} key={group.id}>
           {group.image && !failedImages.has(group.id) ? <button className="catalogue-image" onClick={() => setZoom(group)} aria-label={`${fr ? 'Agrandir le logo de' : 'Enlarge logo of'} ${group.name}`}><img src={group.image} alt={group.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImages(previous => new Set(previous).add(group.id))} /><span><ZoomIn size={16} aria-hidden="true" /></span></button> : <div className="catalogue-art" aria-hidden="true"><Icon size={36} strokeWidth={1.3} /><span>{kind === 'other' ? 'GIC' : labels[kind]}</span></div>}
           <div className="catalogue-card-body"><p className="catalogue-kicker">{fr ? 'Groupement de producteurs' : 'Farming group'}</p><h2>{group.name}</h2><p className="catalogue-description" title={description}>{description}</p><div className="catalogue-tag-slot">{kind !== 'other' && <ul className="catalogue-tags"><li>{labels[kind]}</li></ul>}</div><button type="button" className="catalogue-discover" onClick={() => setSelectedGroup(group)} aria-label={`${fr ? 'Découvrir les produits de' : 'Discover produce from'} ${group.name}`}>{fr ? 'Découvrir les produits' : 'Discover their produce'} <ArrowUpRight size={16} aria-hidden="true" /></button></div>
@@ -59,7 +59,7 @@ export default function GicCatalogue({ lang }: { lang: 'fr' | 'en' }) {
       <Dialog.Title className="download-title">{selectedGroup?.name}</Dialog.Title>
       <Dialog.Description className="download-intro">{fr ? 'Découvrez les cultures et le savoir-faire de ce groupement.' : 'Discover this farming group’s crops and expertise.'}</Dialog.Description>
       {selectedGroup?.image && <img className="produce-logo" src={selectedGroup.image} alt={selectedGroup.name} referrerPolicy="no-referrer" />}
-      {selectedGroup && <><h3 className="produce-subtitle">{fr ? 'Leurs produits' : 'Their produce'}</h3>{declaredProducts(selectedGroup, lang).length > 0 && <ul className="produce-products">{declaredProducts(selectedGroup, lang).map(product => <li key={product}><Sprout size={20} aria-hidden="true" /><span>{product}</span></li>)}</ul>}<p className="produce-activities">{selectedGroup.activities || (fr ? 'Les produits de ce groupement seront précisés prochainement.' : 'More information about this group’s produce is coming soon.')}</p></>}
+      {selectedGroup && <><h3 className="produce-subtitle">{fr ? 'Leurs produits' : 'Their produce'}</h3>{declaredProducts(selectedGroup, lang).length > 0 && <ul className="produce-products">{declaredProducts(selectedGroup, lang).map(product => <li key={product}><Sprout size={20} aria-hidden="true" /><span>{product}</span></li>)}</ul>}<p className="produce-activities">{activityText(selectedGroup, lang)}</p></>}
       <p className="produce-availability">{fr ? 'Disponibilités, volumes et dates de récolte à confirmer.' : 'Availability, volumes and harvest dates to be confirmed.'}</p>
       <Dialog.Close className="preference-button">{fr ? 'Revenir au catalogue' : 'Back to catalogue'}</Dialog.Close><Dialog.Close className="preference-close" aria-label={fr ? 'Fermer' : 'Close'}><X size={18} /></Dialog.Close>
     </Dialog.Content></Dialog.Portal></Dialog.Root>

@@ -47,3 +47,17 @@ export function declaredProducts(gic: Gic, lang: 'fr' | 'en'): string[] {
   ];
   return rules.filter(([pattern]) => pattern.test(text)).map(([, fr, en]) => lang === 'fr' ? fr : en);
 }
+
+// Reviewed translations are matched to the activity text, never to a group name.
+// A changed/unknown activity must not inherit an outdated English description.
+const englishActivities: Record<string, string> = {
+  "culture de l'ananas": 'Pineapple growing',
+  'culture et vente de manioc et de mais': 'Growing and selling cassava and maize',
+  'culture et commercialisation de la noix de kola, du bitter kola': 'Growing and selling kola nuts and bitter kola',
+};
+export function activityText(gic: Gic, lang: 'fr' | 'en'): string {
+  if (!gic.activities) return lang === 'fr' ? 'Les activités de ce groupement seront précisées prochainement.' : 'More information about this group’s activities is coming soon.';
+  if (lang === 'fr') return gic.activities;
+  const key = searchText(gic.activities).replace(/[’‘]/g, "'").replace(/[.!]+$/, '').trim();
+  return englishActivities[key] ?? 'Activity details in English are being prepared for this group.';
+}

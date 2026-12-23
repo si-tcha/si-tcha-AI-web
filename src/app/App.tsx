@@ -11,9 +11,11 @@ import InvestorsSection from "./components/sections/InvestorsSection";
 import Footer from "./components/sections/Footer";
 import SeoPage from "./components/SeoPage";
 import { seoPages } from "./data/seoPages";
+import { useSiteLanguage } from './hooks/useSiteLanguage';
 import VisitorPreferences from './components/VisitorPreferences';
 
 function PageContent({ path = "/" }: { path?: string }) {
+  const { lang } = useSiteLanguage();
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const page = seoPages.find(page => page.path === `${path.replace(/\/$/, "")}/`);
 
@@ -33,7 +35,7 @@ function PageContent({ path = "/" }: { path?: string }) {
 
   return (
     <div id="home" className="min-h-screen bg-background text-foreground">
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-background p-3">Skip to content</a>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-background p-3">{lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <Navbar theme={theme} setTheme={setTheme} />
       <main id="main-content">
       <HeroSection />

@@ -24,7 +24,6 @@ export default function SeoPage({ page }: { page: Page }) {
           {page.articleHtml && <><p className="article-byline">{french ? "Par Si-Tcha AI · Article pédagogique" : "By Si-Tcha AI · Educational article"}</p><div className="article-content" dangerouslySetInnerHTML={{ __html: page.articleHtml }} /></>}
           {catalogue && <GicCatalogue lang={page.lang} />}
           {page.sections.map(section => <section key={section.title} className="mb-9"><h2 className="text-2xl font-bold mb-3">{section.title}</h2><p className="text-muted-foreground leading-relaxed">{section.body}</p></section>)}
-          <a href="/#contact" className="inline-block bg-primary text-primary-foreground rounded-xl px-6 py-4 font-semibold">{page.cta}</a>
         </article>
         <aside className="relative z-10 mt-16 pt-8 border-t border-border"><h2 className="text-xl font-bold mb-5">{french ? "Explorer le projet" : "Explore the project"}</h2><ul className="grid sm:grid-cols-2 gap-4">{seoPages.filter(item => !item.category && item.lang === page.lang && item.path !== page.path).map(item => <li key={item.path}><a className="text-primary underline underline-offset-4" href={item.path}>{item.title.split(" — ")[0]}</a></li>)}</ul></aside>
       </main>

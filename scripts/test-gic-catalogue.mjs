@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { transformWithEsbuild } from 'vite';
 const source = await readFile('src/app/data/gicCatalogue.ts', 'utf8');
 const code = await transformWithEsbuild(source, 'gicCatalogue.ts', { loader: 'ts', format: 'esm' });
-const { parseGics, production, featuredGics, searchText, publicLogo, declaredProducts, PAGE_SIZE } = await import(`data:text/javascript;base64,${Buffer.from(code.code).toString('base64')}`);
+const { parseGics, production, featuredGics, searchText, publicLogo, activityText, declaredProducts, PAGE_SIZE } = await import(`data:text/javascript;base64,${Buffer.from(code.code).toString('base64')}`);
 assert.throws(() => parseGics({ data: [] }));
 assert.deepEqual(parseGics([]), []);
 assert.deepEqual(parseGics([null, {}, {id:'a',nom:' New GIC ',contact:'private'}, {id:'a',nom:'Duplicate'}]), [{id:'a',name:'New GIC'}]);
@@ -29,3 +29,9 @@ assert.equal(parseGics([{id:'real',nom:'GIC',activitesPrincipales:'Culture du ma
 assert.deepEqual(declaredProducts({id:'g',name:'GIC',activities:'Culture et vente de manioc et de mais'}, 'fr'), ['Manioc','Maïs']);
 assert.deepEqual(declaredProducts({id:'g',name:'GIC',activities:'Culture de la noix de kola, du bitter kola'}, 'en'), ['Bitter kola','Kola nuts']);
 assert.deepEqual(declaredProducts({id:'g',name:'GIC'}, 'fr'), [], 'Never invent products when activities are unavailable.');
+
+assert.equal(activityText({id:'a',name:'GIC',activities:"Culture de l'ananas"}, 'en'), 'Pineapple growing');
+assert.equal(activityText({id:'a',name:'GIC',activities:'Culture et vente de manioc et de mais'}, 'en'), 'Growing and selling cassava and maize');
+assert.equal(activityText({id:'a',name:'GIC',activities:'Culture et commercialisation de la noix de kola, du bitter kola'}, 'en'), 'Growing and selling kola nuts and bitter kola');
+assert.equal(activityText({id:'a',name:'GIC',activities:'Activité nouvellement modifiée'}, 'en'), 'Activity details in English are being prepared for this group.');
+assert.equal(activityText({id:'a',name:'GIC',activities:'Culture de tomate'}, 'fr'), 'Culture de tomate');
