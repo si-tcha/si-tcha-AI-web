@@ -1,19 +1,14 @@
 import release from '../data/androidRelease.json';
 
 export default function AndroidDownloadInfo({ lang }: { lang: string }) {
-  if (!release.enabled) return null;
   const fr = lang === 'fr';
-  return (
-    <details translate="no" className="mt-3 text-xs max-w-lg" style={{ color: 'var(--hero-muted)' }}>
-      <summary className="cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 rounded">
-        Android · v{release.version} · {(release.bytes / 1_000_000).toFixed(1)} {fr ? 'Mo' : 'MB'} — {fr ? 'Installation et intégrité' : 'Installation & integrity'}
-      </summary>
-      <div className="space-y-2 leading-relaxed pb-2">
-        <p>{fr ? 'Téléchargez uniquement depuis si-tcha.com. Android peut demander d’autoriser temporairement l’installation depuis votre navigateur. Retirez ensuite cette autorisation. Gardez Play Protect activé ; si une alerte de sécurité apparaît, arrêtez l’installation.' : 'Download only from si-tcha.com. Android may ask you to temporarily allow installation from your browser. Remove that permission afterwards. Keep Play Protect enabled; stop installation if a security alert appears.'}</p>
-        <p>{fr ? 'Android 7.0 minimum. L’empreinte permet de contrôler le fichier ; elle ne garantit pas l’absence de vulnérabilités.' : 'Requires Android 7.0 or later. The checksum checks file integrity; it does not guarantee the absence of vulnerabilities.'}</p>
-        <p className="break-all">SHA-256 : <code>{release.sha256}</code></p>
-        <a className="inline-block underline underline-offset-4 py-1" href={`/downloads/${release.filename}.sha256.txt`} download>{fr ? 'Télécharger l’empreinte SHA-256' : 'Download SHA-256 checksum'}</a>
-      </div>
-    </details>
-  );
+  return <div className="download-info">
+    <dl className="download-facts"><div><dt>Version</dt><dd>{release.version} · APK</dd></div><div><dt>{fr ? 'Taille' : 'Size'}</dt><dd>{(release.bytes / 1_000_000).toFixed(1)} {fr ? 'Mo' : 'MB'}</dd></div><div><dt>{fr ? 'Compatibilité' : 'Compatibility'}</dt><dd>Android 7.0+</dd></div><div><dt>Source</dt><dd>si-tcha.com</dd></div></dl>
+    <h3>{fr ? 'Installation' : 'Installation'}</h3>
+    <p>{fr ? 'Android peut demander d’autoriser temporairement l’installation depuis votre navigateur. Retirez ensuite cette autorisation. Gardez Play Protect activé ; si une alerte de sécurité apparaît, arrêtez l’installation.' : 'Android may ask you to temporarily allow installation from your browser. Remove that permission afterwards. Keep Play Protect enabled; stop installation if a security alert appears.'}</p>
+    <h3>{fr ? 'Intégrité du fichier' : 'File integrity'}</h3>
+    <p>{fr ? 'L’empreinte SHA-256 permet de vérifier que le fichier est identique à celui publié. Elle ne garantit pas l’absence de vulnérabilités ni l’approbation par Google Play Protect.' : 'The SHA-256 checksum verifies that the file matches the published APK. It does not guarantee the absence of vulnerabilities or approval by Google Play Protect.'}</p>
+    <code className="download-hash">{release.sha256}</code>
+    <a className="download-checksum" href={`/downloads/${release.filename}.sha256.txt`} download>{fr ? 'Télécharger l’empreinte SHA-256' : 'Download SHA-256 checksum'}</a>
+  </div>;
 }
