@@ -35,3 +35,15 @@ export function production(gic: Gic): 'pineapple' | 'cassava' | 'other' {
   return 'other';
 }
 export function searchText(value: string) { return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+export function declaredProducts(gic: Gic, lang: 'fr' | 'en'): string[] {
+  const text = searchText(gic.activities ?? '');
+  const rules: [RegExp, string, string][] = [
+    [/ananas|pineapple/, 'Ananas', 'Pineapple'],
+    [/manioc|cassava/, 'Manioc', 'Cassava'],
+    [/\bmais\b|maize|corn/, 'Maïs', 'Maize'],
+    [/bitter kola/, 'Bitter kola', 'Bitter kola'],
+    [/noix de kola|kola nuts?/, 'Noix de kola', 'Kola nuts'],
+  ];
+  return rules.filter(([pattern]) => pattern.test(text)).map(([, fr, en]) => lang === 'fr' ? fr : en);
+}

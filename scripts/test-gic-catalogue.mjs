@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { transformWithEsbuild } from 'vite';
 const source = await readFile('src/app/data/gicCatalogue.ts', 'utf8');
 const code = await transformWithEsbuild(source, 'gicCatalogue.ts', { loader: 'ts', format: 'esm' });
-const { parseGics, production, featuredGics, searchText, publicLogo, PAGE_SIZE } = await import(`data:text/javascript;base64,${Buffer.from(code.code).toString('base64')}`);
+const { parseGics, production, featuredGics, searchText, publicLogo, declaredProducts, PAGE_SIZE } = await import(`data:text/javascript;base64,${Buffer.from(code.code).toString('base64')}`);
 assert.throws(() => parseGics({ data: [] }));
 assert.deepEqual(parseGics([]), []);
 assert.deepEqual(parseGics([null, {}, {id:'a',nom:' New GIC ',contact:'private'}, {id:'a',nom:'Duplicate'}]), [{id:'a',name:'New GIC'}]);
@@ -25,3 +25,7 @@ assert.equal(publicLogo('http//:logo.png'), undefined);
 assert.equal(publicLogo('https://example.com/logo.jpg'), undefined);
 assert.equal(production({...featuredGics[0], activities:'Culture du maïs'}), 'other', 'Live database activities take precedence over editorial defaults.');
 assert.equal(parseGics([{id:'real',nom:'GIC',activitesPrincipales:'Culture du maïs',logoURL:logo}])[0].image, 'https://si-tcha-backend-production.up.railway.app' + logo);
+
+assert.deepEqual(declaredProducts({id:'g',name:'GIC',activities:'Culture et vente de manioc et de mais'}, 'fr'), ['Manioc','Maïs']);
+assert.deepEqual(declaredProducts({id:'g',name:'GIC',activities:'Culture de la noix de kola, du bitter kola'}, 'en'), ['Bitter kola','Kola nuts']);
+assert.deepEqual(declaredProducts({id:'g',name:'GIC'}, 'fr'), [], 'Never invent products when activities are unavailable.');

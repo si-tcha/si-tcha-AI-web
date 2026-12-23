@@ -1,9 +1,10 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Leaf, Sprout, Users, Search, ZoomIn, X } from 'lucide-react';
-import { featuredGics, GIC_API, parseGics, production, searchText, PAGE_SIZE, type Gic } from '../data/gicCatalogue';
+import { featuredGics, GIC_API, parseGics, production, searchText, declaredProducts, PAGE_SIZE, type Gic } from '../data/gicCatalogue';
 
 export default function GicCatalogue({ lang }: { lang: 'fr' | 'en' }) {
+  const [selectedGroup, setSelectedGroup] = useState<Gic | null>(null);
   const [zoom, setZoom] = useState<Gic | null>(null);
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
   const fr = lang === 'fr';
@@ -46,13 +47,22 @@ export default function GicCatalogue({ lang }: { lang: 'fr' | 'en' }) {
         const description = group.activities || (kind === 'pineapple' ? (fr ? 'Culture et vente d’ananas. Rencontrez les producteurs et échangez sur votre approvisionnement.' : 'Pineapple growing and sales. Meet the producers and discuss your sourcing needs.') : kind === 'cassava' ? (fr ? 'Culture et transformation du manioc. Découvrez un groupement qui valorise sa production.' : 'Cassava growing and processing. Discover a group adding value to its crops.') : (fr ? 'Découvrez ce groupement de producteurs. Contactez Si-Tcha AI pour connaître ses activités.' : 'Meet this farming group. Contact Si-Tcha AI to learn about its activities.'));
         return <article className={`catalogue-card catalogue-${kind}`} key={group.id}>
           {group.image && !failedImages.has(group.id) ? <button className="catalogue-image" onClick={() => setZoom(group)} aria-label={`${fr ? 'Agrandir le logo de' : 'Enlarge logo of'} ${group.name}`}><img src={group.image} alt={group.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImages(previous => new Set(previous).add(group.id))} /><span><ZoomIn size={16} aria-hidden="true" /></span></button> : <div className="catalogue-art" aria-hidden="true"><Icon size={36} strokeWidth={1.3} /><span>{kind === 'other' ? 'GIC' : labels[kind]}</span></div>}
-          <div className="catalogue-card-body"><p className="catalogue-kicker">{fr ? 'Groupement de producteurs' : 'Farming group'}</p><h2>{group.name}</h2><p className="catalogue-description" title={description}>{description}</p><div className="catalogue-tag-slot">{kind !== 'other' && <ul className="catalogue-tags"><li>{labels[kind]}</li></ul>}</div><a href={`mailto:contact@si-tcha.com?subject=${encodeURIComponent('GIC — ' + group.name)}`}>{fr ? 'Contacter via Si-Tcha AI' : 'Connect via Si-Tcha AI'} <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+          <div className="catalogue-card-body"><p className="catalogue-kicker">{fr ? 'Groupement de producteurs' : 'Farming group'}</p><h2>{group.name}</h2><p className="catalogue-description" title={description}>{description}</p><div className="catalogue-tag-slot">{kind !== 'other' && <ul className="catalogue-tags"><li>{labels[kind]}</li></ul>}</div><button type="button" className="catalogue-discover" onClick={() => setSelectedGroup(group)} aria-label={`${fr ? 'Découvrir les produits de' : 'Discover produce from'} ${group.name}`}>{fr ? 'Découvrir les produits' : 'Discover their produce'} <ArrowUpRight size={16} aria-hidden="true" /></button></div>
         </article>;
       })}
     </div>
     {!matching.length && <p className="catalogue-empty">{fr ? 'Aucun groupement trouvé. Essayez un autre produit ou un autre nom.' : 'No groups found. Try another product or name.'}</p>}
     {pages > 1 && <nav className="catalogue-pagination" aria-label={fr ? 'Pages du catalogue' : 'Catalogue pages'}><button disabled={current === 1} onClick={() => setPage(current - 1)}>{fr ? 'Précédent' : 'Previous'}</button><span aria-live="polite">{current} / {pages}</span><button disabled={current === pages} onClick={() => setPage(current + 1)}>{fr ? 'Suivant' : 'Next'}</button></nav>}
     <p className="catalogue-note">{fr ? 'Pour connaître les produits disponibles, les volumes et les conditions de vente, échangez avec notre équipe.' : 'Ask our team about available produce, volumes and sales terms.'}</p>
+    <Dialog.Root open={!!selectedGroup} onOpenChange={open => { if (!open) setSelectedGroup(null); }}><Dialog.Portal><Dialog.Overlay className="preference-overlay" /><Dialog.Content translate="no" className="preference-dialog produce-dialog">
+      <p className="catalogue-kicker">{fr ? 'Du champ à votre table' : 'From field to table'}</p>
+      <Dialog.Title className="download-title">{selectedGroup?.name}</Dialog.Title>
+      <Dialog.Description className="download-intro">{fr ? 'Découvrez les cultures et le savoir-faire de ce groupement.' : 'Discover this farming group’s crops and expertise.'}</Dialog.Description>
+      {selectedGroup?.image && <img className="produce-logo" src={selectedGroup.image} alt={selectedGroup.name} referrerPolicy="no-referrer" />}
+      {selectedGroup && <><h3 className="produce-subtitle">{fr ? 'Leurs produits' : 'Their produce'}</h3>{declaredProducts(selectedGroup, lang).length > 0 && <ul className="produce-products">{declaredProducts(selectedGroup, lang).map(product => <li key={product}><Sprout size={20} aria-hidden="true" /><span>{product}</span></li>)}</ul>}<p className="produce-activities">{selectedGroup.activities || (fr ? 'Les produits de ce groupement seront précisés prochainement.' : 'More information about this group’s produce is coming soon.')}</p></>}
+      <p className="produce-availability">{fr ? 'Disponibilités, volumes et dates de récolte à confirmer.' : 'Availability, volumes and harvest dates to be confirmed.'}</p>
+      <Dialog.Close className="preference-button">{fr ? 'Revenir au catalogue' : 'Back to catalogue'}</Dialog.Close><Dialog.Close className="preference-close" aria-label={fr ? 'Fermer' : 'Close'}><X size={18} /></Dialog.Close>
+    </Dialog.Content></Dialog.Portal></Dialog.Root>
     <Dialog.Root open={!!zoom} onOpenChange={open => { if (!open) setZoom(null); }}><Dialog.Portal><Dialog.Overlay className="catalogue-lightbox-overlay" /><Dialog.Content className="catalogue-lightbox"><Dialog.Title>{zoom?.name}</Dialog.Title><Dialog.Description className="sr-only">{fr ? 'Logo du groupement, vue agrandie.' : 'Enlarged farming group logo.'}</Dialog.Description>{zoom?.image && <img src={zoom.image} alt={zoom.name} referrerPolicy="no-referrer" />}<Dialog.Close className="preference-close" aria-label={fr ? 'Fermer' : 'Close'}><X size={20} /></Dialog.Close></Dialog.Content></Dialog.Portal></Dialog.Root>
   </section>;
 }
